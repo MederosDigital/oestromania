@@ -1,0 +1,87 @@
+{
+  "importedAt": "2026-12-31T01:47:57.483484+00:00",
+  "runtimePolicy": "wasm-only",
+  "theoframePolicy": "live-demo-only; binaries, glue and license notices; no source maps or source download",
+  "files": [
+    {
+      "path": "assets/index-D6Zj8y76.js",
+      "bytes": 31953,
+      "sha256": "8818408cfbc3e846aaf540a16e672469d78c57e180e1bee78e993d1e5396b9b7"
+    },
+    {
+      "path": "assets/index-DJuShvuy.css",
+      "bytes": 8795,
+      "sha256": "179bb71fa5973c3d0f538e7346575d8580125d066cd0ed6cd23343515dfc8b09"
+    },
+    {
+      "path": "assets/loam_web_bg-sWMkr7od.wasm",
+      "bytes": 251135,
+      "sha256": "7793aecc43309d78305c7071b629ea9d5d26b807087e5638bfc633111e1145dc"
+    },
+    {
+      "path": "assets/theoframe-CuAnDzmO.js",
+      "bytes": 7338,
+      "sha256": "6c35218f35db87ff3d6872fb320a3cc82070daa847c2fdd2e2bcfcebf353698a"
+    },
+    {
+      "path": "assets/theoframe.worker-Cd5s-L_W.js",
+      "bytes": 844,
+      "sha256": "259ed24394c868a64a6a12f266856dae52575dd518d8fd83ffdb99f9f7dc0e41"
+    },
+    {
+      "path": "index.html",
+      "bytes": 651,
+      "sha256": "799a7287ca1683af874f684401504186a027bc2267d79964f32241d9c17e6837"
+    },
+    {
+      "path": "previews/cloth.png",
+      "bytes": 61976,
+      "sha256": "e8213e0c0bd097fd0d66ca23aa45da56c6104f0147400ebf5415160e820bcf0e"
+    },
+    {
+      "path": "previews/crowd.png",
+      "bytes": 110794,
+      "sha256": "671ac119b612a65eda531b6eef6e60a48cd3f75dc259d46123b99be37e05b292"
+    },
+    {
+      "path": "previews/motion.png",
+      "bytes": 54445,
+      "sha256": "f9ab6b98ba093ec0273ae21ca3396215b90319cec6181952f690a3c4d8151885"
+    },
+    {
+      "path": "previews/theoframe.png",
+      "bytes": 12052,
+      "sha256": "468cdba1cd7add55ff1639a38b30bcccf9a176d7e6f019f0da45220a6c188a82"
+    },
+    {
+      "path": "theoframe/LICENSE-APACHE",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "theoframe/LICENSE-MIT",
+      "bytes": 1072,
+      "sha256": "367cb9b162c161f81d0341b023bf93bf7870d634b0938ff464119fc33b362a54"
+    },
+    {
+      "path": "theoframe/NOTICE",
+      "bytes": 1266,
+      "sha256": "3179d4294b788059c5ab50b9c342ca8dbfe18039707998c9767527be043f354b"
+    },
+    {
+      "path": "theoframe/build.json",
+      "bytes": 232,
+      "sha256": "851e1212cc8cedeeb6246446ae6533470b7a6706f20689a23ea46568d1749701"
+    },
+    {
+      "path": "theoframe/theoframe.js",
+      "bytes": 9356,
+      "sha256": "a0ae79cfa5491d81f93965e2b0db4f2c21b831b87013fccde71711ef90a27ca9"
+    },
+    {
+      "path": "theoframe/theoframe_bg.wasm",
+      "bytes": 13806627,
+      "sha256": "e0d0673b734772a79874e677e7f309cb9bb836bd655eefe3c3be61dc4713818e"
+    }
+  ]
+}

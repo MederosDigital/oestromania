@@ -1,0 +1,10 @@
+{
+  "source": "local Easel / ProcBio",
+  "revision": "3294ca090c1e3a41a42ac4ba753369157f82cb31",
+  "wasmBytes": 13806627,
+  "adaptations": [
+    "single-thread skinning",
+    "32px fabric swatches",
+    "LIGHT maker settings"
+  ]
+}

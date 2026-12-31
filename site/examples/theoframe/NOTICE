@@ -1,0 +1,21 @@
+procbio
+Copyright 2026 Mederos Digital
+
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT license (LICENSE-MIT), at your choice,
+except for the data below, which are under the Apache License, Version 2.0 only.
+
+Data made from GNM Body v4 and GNM Head, Copyright Google LLC, Apache License 2.0
+(https://github.com/google/GNM, weights huggingface.co/google/gnm-v4), all of them CHANGED from what Google released:
+
+  patient_table/clinic/data/body.bin    shape directions fitted to ANSUR II, posed, smoothed, compressed (NOTICE.md there)
+  patient_table/clinic/data/kin.bin     from the faces of GNM Head, told apart by group
+  patient_table/clinic/data/moulds.bin  from body.bin and published means
+  patient_table/clinic/data/sculpt.bin  from body.bin and published means
+  procbio/data/people.bin               as body.bin (PEOPLE.md there)
+  procbio/data/face.bin                 jaw, lips, tongue, lids, brows (FACE.md)
+  procbio/data/feet.bin                 see FEET.md
+
+Bodies baked from those shapes (procbio/data/male.bin and female.bin, patient_table/clinic/data/flesh.bin, sculpt/data/*.in) carry
+the same terms as far as they hold anything of the original.
+
+The ANSUR II survey is a work of the United States Government.
