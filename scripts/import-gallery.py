@@ -12,10 +12,14 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_SUFFIXES = {'.html', '.js', '.css', '.wasm', '.json', '.png', '.jpg', '.jpeg', '.svg', '.webp', '.avif', '.woff', '.woff2', '.glb', '.gltf'}
 THEOFRAME_FILES = {'LICENSE-APACHE', 'LICENSE-MIT', 'NOTICE', 'build.json', 'theoframe.js', 'theoframe_bg.wasm'}
+CYCLE_NOTICES = {'cycle/ExMR-LICENSE.txt', 'cycle/roadbike-motion-NOTICE.md'}
+CYCLE_RUNTIME_FILES = CYCLE_NOTICES | {'cycle/roadbike.glb', 'cycle/roadbike.json', 'cycle/roadbike-mount-motion.json'}
+FORBIDDEN_MODEL_SUFFIXES = {'.pt', '.pth', '.ckpt', '.safetensors', '.onnx', '.pkl', '.npy', '.npz'}
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dist', type=Path, help='Already-built Loam web/dist directory')
+    parser.add_argument('--dry-run', action='store_true', help='Validate the distribution without replacing the published snapshot')
     args = parser.parse_args()
     source = args.dist.resolve()
     if not (source / 'index.html').is_file():
@@ -29,12 +33,16 @@ def main() -> None:
         relative = path.relative_to(source)
         if any(part.startswith('.') for part in relative.parts):
             parser.error(f'Hidden file is not a publishable build asset: {relative}')
+        if path.suffix.lower() in FORBIDDEN_MODEL_SUFFIXES:
+            parser.error(f'Model weights or private inference data are not publishable: {relative}')
         if relative.parts[0] == 'theoframe':
             if len(relative.parts) != 2 or relative.name not in THEOFRAME_FILES:
                 parser.error(f'Theoframe is demo-only; refusing extra file: {relative}')
-        elif path.suffix.lower() not in ALLOWED_SUFFIXES:
+        elif relative.parts[0] == 'cycle' and relative.as_posix() not in CYCLE_RUNTIME_FILES:
+            parser.error(f'Only the clean road bicycle, recovered motion and required notices may ship in Cycle: {relative}')
+        elif relative.as_posix() not in CYCLE_NOTICES and path.suffix.lower() not in ALLOWED_SUFFIXES:
             parser.error(f'Refusing non-build file: {relative}')
-        if path.suffix.lower() in {'.js', '.html', '.json', '.css'}:
+        if path.suffix.lower() in {'.js', '.html', '.json', '.css'} or relative.as_posix() in CYCLE_NOTICES:
             text = path.read_text()
             if any(marker in text for marker in ('/home/', 'file://', 'PRIVATE KEY-----', 'ghp_', 'gho_')):
                 parser.error(f'Local path or credential-like data in {relative}')
@@ -46,6 +54,9 @@ def main() -> None:
     target = ROOT / 'site/examples'
     if target.exists() and not (target / '_snapshot.json').is_file():
         parser.error('Existing examples directory is not an imported snapshot; refusing replacement')
+    if args.dry_run:
+        print(f'Validated {len(files)} built assets; dry run left the published snapshot unchanged.')
+        return
     records = []
     with tempfile.TemporaryDirectory(prefix='oestromania-gallery-') as temporary:
         staged = Path(temporary) / 'examples'

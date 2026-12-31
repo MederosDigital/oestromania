@@ -1,0 +1,90 @@
+{
+  "asset": "video-roadbike",
+  "method": "Mechanically segmented authored cleanup fitted to measured video-frame silhouettes; not a raw neural reconstruction",
+  "source_video": "5911712-hd_1080_1920_25fps.mp4",
+  "reference_time_seconds": 0,
+  "source_video_sha256": "a1833cbb3900dba19fafae023c5affebd20f3115c3c0558e3c74ade74acdd520",
+  "axes": "Y up, forward -Z, X lateral",
+  "units": "metres",
+  "wheel_radius": 0.312,
+  "wheelbase": 0.93,
+  "pivots": {
+    "frame": [
+      0,
+      0,
+      0
+    ],
+    "front_wheel": [
+      0,
+      0.312,
+      -0.465
+    ],
+    "rear_wheel": [
+      0,
+      0.312,
+      0.465
+    ],
+    "steer": [
+      0,
+      0.79,
+      -0.292
+    ],
+    "crank": [
+      0,
+      0.28,
+      0.085
+    ],
+    "pedal_left": [
+      -0.17,
+      0.28,
+      0.245
+    ],
+    "pedal_right": [
+      0.17,
+      0.28,
+      -0.075
+    ],
+    "saddle": [
+      0,
+      0.948,
+      0.275
+    ],
+    "hand_left": [
+      -0.18,
+      0.94,
+      -0.4
+    ],
+    "hand_right": [
+      0.18,
+      0.94,
+      -0.4
+    ]
+  },
+  "runtime_nodes": {
+    "frame": "frame",
+    "front_wheel": "front_wheel",
+    "rear_wheel": "rear_wheel",
+    "steer": "steer",
+    "crank": "crank",
+    "pedal_left": "pedal_left",
+    "pedal_right": "pedal_right"
+  },
+  "rotation_axes": {
+    "wheels": "local X",
+    "crank": "local X",
+    "pedals": "counter-rotate local X to remain level",
+    "steer": "local Y",
+    "crank_angle_convention": "positive simulation angle uses visual rotation.x = -angle; left pedal begins along +Z at angle0"
+  },
+  "triangles_by_material": {
+    "carbon": 4576,
+    "dark": 2664,
+    "alloy": 6320,
+    "leather": 864,
+    "rubber": 6464,
+    "gold": 880,
+    "ivory": 72
+  },
+  "total_triangles": 21840,
+  "bytes": 300004
+}

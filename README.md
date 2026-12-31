@@ -24,12 +24,13 @@ Open http://127.0.0.1:8080/. All internal paths work both locally and under the 
 Build and validate the gallery in its source project first. Then import only its generated distribution:
 
 ```sh
+python3 scripts/import-gallery.py /path/to/loam/web/dist --dry-run
 python3 scripts/import-gallery.py /path/to/loam/web/dist
 python3 scripts/check-site.py
 git diff --stat
 ```
 
-The importer accepts built assets and refuses source files, source maps, hidden files, symlinks, local filesystem paths, and credential-like strings. Theoframe has a strict per-file allowlist: generated Wasm/loading glue, build metadata, and required license notices only. It never reads upstream source or separate scan assets. `site/examples/_snapshot.json` records imported files, sizes, and SHA-256 integrity fingerprints.
+The importer accepts built assets and refuses source files, source maps, hidden files, symlinks, local filesystem paths, and credential-like strings. Cycle allows only the canonical clean road bicycle, its metadata, recovered mount targets, and two exact-path credit/license notices; model weights, source human meshes, rejected drafts, and private inference arrays are refused. Theoframe has a strict per-file allowlist: generated Wasm/loading glue, build metadata, and required license notices only. It never reads upstream source or separate scan assets. `site/examples/_snapshot.json` records imported files, sizes, and SHA-256 integrity fingerprints.
 
 The importer also points the gallery’s project link to this public documentation and adds a small return link to the docs. The existing snapshot is replaced only if it contains its import manifest.
 

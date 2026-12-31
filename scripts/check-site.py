@@ -10,7 +10,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 THEOFRAME_FILES = {'LICENSE-APACHE', 'LICENSE-MIT', 'NOTICE', 'build.json', 'theoframe.js', 'theoframe_bg.wasm'}
-FORBIDDEN = {'.rs', '.ts', '.tsx', '.map', '.blend', '.npz', '.obj', '.py', '.toml', '.lock'}
+FORBIDDEN = {'.rs', '.ts', '.tsx', '.map', '.blend', '.npz', '.obj', '.py', '.toml', '.lock', '.pt', '.pth', '.ckpt', '.safetensors', '.onnx', '.pkl', '.npy'}
+CYCLE_NOTICES = {'cycle/ExMR-LICENSE.txt', 'cycle/roadbike-motion-NOTICE.md'}
+CYCLE_RUNTIME_FILES = CYCLE_NOTICES | {'cycle/roadbike.glb', 'cycle/roadbike.json', 'cycle/roadbike-mount-motion.json'}
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -55,7 +57,7 @@ files = [path for path in SITE.rglob('*') if path.is_file()]
 for path in files:
     assert not path.is_symlink(), f'Symlink in public site: {path}'
     assert path.suffix.lower() not in FORBIDDEN, f'Private/source file in public site: {path}'
-    if path.suffix in {'.html', '.js', '.css', '.json'}:
+    if path.suffix in {'.html', '.js', '.css', '.json'} or (path.is_relative_to(SITE / 'examples') and path.relative_to(SITE / 'examples').as_posix() in CYCLE_NOTICES):
         text = path.read_text()
         assert 'sourceMappingURL=' not in text, f'Source map in {path}'
         assert '/home/' not in text and 'file://' not in text, f'Local path in {path}'
@@ -72,6 +74,14 @@ for record in manifest['files']:
     assert path.stat().st_size == record['bytes'], f'Unexpected file size: {path}'
     assert hashlib.sha256(path.read_bytes()).hexdigest() == record['sha256'], f'Changed snapshot file: {path}'
 assert any(path.suffix == '.wasm' for path in examples.rglob('*')), 'No Wasm demo runtime'
+for path in examples.rglob('*'):
+    if path.is_file() and path.suffix.lower() in {'.md', '.txt'}:
+        assert path.relative_to(examples).as_posix() in CYCLE_NOTICES, f'Unapproved gallery text/source file: {path}'
+if (examples / 'cycle').exists():
+    assert {path.relative_to(examples).as_posix() for path in (examples / 'cycle').rglob('*') if path.is_file()}.issubset(CYCLE_RUNTIME_FILES), 'Unapproved Cycle reconstruction or inference artifact'
+if (examples / 'cycle/roadbike-mount-motion.json').exists():
+    assert all((examples / name).is_file() for name in CYCLE_NOTICES), 'Missing Cycle motion credits or license notice'
+    assert (examples / 'cycle/roadbike.glb').is_file(), 'Missing canonical clean road bicycle'
 if (examples / 'theoframe').exists():
     assert {p.name for p in (examples / 'theoframe').iterdir()} == THEOFRAME_FILES, 'Unexpected Theoframe publication'
 assert (SITE / '.nojekyll').is_file()

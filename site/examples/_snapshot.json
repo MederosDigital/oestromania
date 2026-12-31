@@ -1,17 +1,37 @@
 {
-  "importedAt": "2026-12-31T01:47:57.483484+00:00",
+  "importedAt": "2026-12-31T04:38:40.073490+00:00",
   "runtimePolicy": "wasm-only",
   "theoframePolicy": "live-demo-only; binaries, glue and license notices; no source maps or source download",
   "files": [
     {
-      "path": "assets/index-D6Zj8y76.js",
-      "bytes": 31953,
-      "sha256": "8818408cfbc3e846aaf540a16e672469d78c57e180e1bee78e993d1e5396b9b7"
+      "path": "assets/cycle-BmKVV_na.css",
+      "bytes": 4846,
+      "sha256": "3c6936360f7dd132a4b5c1f2d3a17731bd1bb59dd38eb5bb2faad3f3e379201b"
+    },
+    {
+      "path": "assets/cycle-BwNfFHQ0.js",
+      "bytes": 677322,
+      "sha256": "1d484ce040a9e0efe88516db332c35ab713daf749928294109a97eda037f604c"
+    },
+    {
+      "path": "assets/cycle.worker-Dxx2JnSB.js",
+      "bytes": 8428,
+      "sha256": "4e759c07a8a3292b3b68ed4ace63bff8de52f426d1b6aa8c5500ffec6c0a9bdc"
+    },
+    {
+      "path": "assets/index-DD6YMRPp.js",
+      "bytes": 107745,
+      "sha256": "dcdad25e395cac04e487b05040cf60b83d74deff09d6432b152cc3fc295b5d1e"
     },
     {
       "path": "assets/index-DJuShvuy.css",
       "bytes": 8795,
       "sha256": "179bb71fa5973c3d0f538e7346575d8580125d066cd0ed6cd23343515dfc8b09"
+    },
+    {
+      "path": "assets/loam_cycle_bg-BjHzF4bB.wasm",
+      "bytes": 15167050,
+      "sha256": "ea2d9cd72bc65e972b38be4412159267c5822381f4ba8dce1d0dba2650cec1c3"
     },
     {
       "path": "assets/loam_web_bg-sWMkr7od.wasm",
@@ -29,9 +49,34 @@
       "sha256": "259ed24394c868a64a6a12f266856dae52575dd518d8fd83ffdb99f9f7dc0e41"
     },
     {
+      "path": "cycle/ExMR-LICENSE.txt",
+      "bytes": 1019,
+      "sha256": "9a744a45ad398c422141e7196d2451364f7d95790765ea134b59b79848251677"
+    },
+    {
+      "path": "cycle/roadbike-motion-NOTICE.md",
+      "bytes": 1767,
+      "sha256": "e2ef331ab9541dd86590ef68e9ab1df375f49ed2b484a7f72bede8ad0b31ca34"
+    },
+    {
+      "path": "cycle/roadbike-mount-motion.json",
+      "bytes": 129646,
+      "sha256": "9e4046d541df8b0623d75869f2f2208c40e5b48210098df44926e54e5f720f34"
+    },
+    {
+      "path": "cycle/roadbike.glb",
+      "bytes": 300004,
+      "sha256": "67c2adae32aacc4bfbfc8272cee65f1f6f3cdaa5416aa018cbecdeca83635cff"
+    },
+    {
+      "path": "cycle/roadbike.json",
+      "bytes": 1775,
+      "sha256": "6a53d688e2db1fb72ea2ccea263bfc39ba2a4957e2315e8a53de992b323e286e"
+    },
+    {
       "path": "index.html",
       "bytes": 651,
-      "sha256": "799a7287ca1683af874f684401504186a027bc2267d79964f32241d9c17e6837"
+      "sha256": "118abed308c69af8e7fc78f564a7d7e7079cbfc35b4c5bb68a5d5cd71e54db87"
     },
     {
       "path": "previews/cloth.png",
@@ -42,6 +87,11 @@
       "path": "previews/crowd.png",
       "bytes": 110794,
       "sha256": "671ac119b612a65eda531b6eef6e60a48cd3f75dc259d46123b99be37e05b292"
+    },
+    {
+      "path": "previews/cycle.png",
+      "bytes": 268645,
+      "sha256": "ad1fb220bf6a85efeea2e7a275496a6d38af074d4ffd92f5c7db926f16265f1c"
     },
     {
       "path": "previews/motion.png",
